@@ -43,6 +43,66 @@ public sealed class AcDynamoScriptRunnerTests : IDisposable
         Assert.Contains("AcDynamo", ex.Message, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void RuntimeBinding_Resolve_SupportsNonVoidStartDynamoSignature()
+    {
+        FakeAcDynamoRuntimeWithObjectStartDynamo.Reset();
+
+        AcDynamoScriptRunner.RuntimeBinding binding =
+            AcDynamoScriptRunner.RuntimeBinding.Resolve(typeof(FakeAcDynamoRuntimeWithObjectStartDynamo));
+
+        Assert.False(binding.IsDynamoStarted());
+        binding.StartDynamo(noUI: false);
+        Assert.True(FakeAcDynamoRuntimeWithObjectStartDynamo.StartDynamoCalled);
+        Assert.False(FakeAcDynamoRuntimeWithObjectStartDynamo.LastNoUi);
+
+        binding.RunDynamoScript("C:\\scripts\\sample.dyn");
+        Assert.Equal("C:\\scripts\\sample.dyn", FakeAcDynamoRuntimeWithObjectStartDynamo.LastScriptPath);
+
+        bool actionRan = false;
+        binding.RunDynamoAction(() => actionRan = true, () => { }, _ => { }, () => { });
+        Assert.True(actionRan);
+    }
+
+    private static class FakeAcDynamoRuntimeWithObjectStartDynamo
+    {
+        public static bool DynamoStarted { get; private set; }
+        public static bool StartDynamoCalled { get; private set; }
+        public static bool LastNoUi { get; private set; } = true;
+        public static string? LastScriptPath { get; private set; }
+
+        public static void Reset()
+        {
+            DynamoStarted = false;
+            StartDynamoCalled = false;
+            LastNoUi = true;
+            LastScriptPath = null;
+        }
+
+        // Matches Civil 3D 2026 AcDynamo.dll: StartDynamo(bool) returns object, not void.
+        public static object StartDynamo(bool noUI)
+        {
+            StartDynamoCalled = true;
+            LastNoUi = noUI;
+            DynamoStarted = true;
+            return new object();
+        }
+
+        public static void RunDynamoScript(string path) => LastScriptPath = path;
+
+        public static void RunDynamoAction(
+            Action action,
+            Action started,
+            Action<IList<string>> warnings,
+            Action shutdown)
+        {
+            started();
+            action();
+            warnings([]);
+            shutdown();
+        }
+    }
+
     public void Dispose()
     {
         try

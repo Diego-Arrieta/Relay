@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
+using System.Windows;
+using System.Windows.Threading;
 using Autodesk.Revit.UI;
 using Stream.Core.Diagnostics;
 using Stream.Core.Dynamo;
@@ -178,6 +180,10 @@ internal static class RevitDynamoScriptRunner
                 ?? throw new InvalidOperationException($"{DynamoRevitTypeName}.ExecuteCommand was not found.");
 
             executeMethod.Invoke(dynamoRevit, [cmdData]);
+
+            // Ensure the requested .dyn file is actually loaded even if Dynamo was already open.
+            EnsureGraphOpenedInEditor(dynamoRevitType, scriptPath);
+
             message = $"Opened '{Path.GetFileName(scriptPath)}' in Dynamo.";
             StreamLog.Info(Module, message, runId);
             return true;
@@ -217,6 +223,60 @@ internal static class RevitDynamoScriptRunner
         Type dynamoRevitType = asm.GetType(DynamoRevitTypeName, throwOnError: true)!;
         Type cmdDataType = asm.GetType(CommandDataTypeName, throwOnError: true)!;
         return (dynamoRevitType, cmdDataType);
+    }
+
+    private static void EnsureGraphOpenedInEditor(Type dynamoRevitType, string scriptPath)
+    {
+        try
+        {
+            object? dynamoModel = TryGetRevitDynamoModel(dynamoRevitType);
+            if (dynamoModel == null)
+                return;
+
+            object? workspace = dynamoModel.GetType()
+                .GetProperty("CurrentWorkspace", BindingFlags.Public | BindingFlags.Instance)
+                ?.GetValue(dynamoModel);
+            string? currentFile = workspace?.GetType()
+                .GetProperty("FileName", BindingFlags.Public | BindingFlags.Instance)
+                ?.GetValue(workspace) as string;
+
+            if (!string.IsNullOrWhiteSpace(currentFile) &&
+                string.Equals(Path.GetFullPath(currentFile), Path.GetFullPath(scriptPath), StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            MethodInfo? openTwoArg = dynamoModel.GetType().GetMethod(
+                "OpenFileFromPath",
+                BindingFlags.Public | BindingFlags.Instance,
+                binder: null,
+                types: [typeof(string), typeof(bool)],
+                modifiers: null);
+            if (openTwoArg == null)
+                return;
+
+            void OpenAction()
+            {
+                try
+                {
+                    openTwoArg.Invoke(dynamoModel, [scriptPath, true]);
+                }
+                catch (Exception ex)
+                {
+                    StreamLog.Warn(Module, $"Could not invoke OpenFileFromPath for '{scriptPath}'.", ex);
+                }
+            }
+
+            Dispatcher? dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher != null)
+                dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, OpenAction);
+            else
+                OpenAction();
+        }
+        catch (Exception ex)
+        {
+            StreamLog.Warn(Module, "EnsureGraphOpenedInEditor check failed.", ex);
+        }
     }
 
     private static object? TryGetRevitDynamoModel(Type dynamoRevitType)

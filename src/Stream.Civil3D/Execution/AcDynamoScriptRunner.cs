@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
@@ -149,136 +148,6 @@ internal static class AcDynamoScriptRunner
             preflightIssues: preflightIssues);
     }
 
-    private static IReadOnlyList<DynamoEvaluatedOutput> CaptureEvaluatedOutputs(
-        object? dynamoModel,
-        IReadOnlyList<DynamoOutputSpec>? declaredOutputs,
-        string runId)
-    {
-        if (dynamoModel == null)
-            return [];
-
-        try
-        {
-            object? workspace = dynamoModel.GetType()
-                .GetProperty("CurrentWorkspace", BindingFlags.Public | BindingFlags.Instance)
-                ?.GetValue(dynamoModel);
-            if (workspace == null)
-                return [];
-
-            if (workspace.GetType()
-                .GetProperty("Nodes", BindingFlags.Public | BindingFlags.Instance)
-                ?.GetValue(workspace) is not IEnumerable nodes)
-            {
-                return [];
-            }
-
-            var declaredById = new Dictionary<string, DynamoOutputSpec>(StringComparer.OrdinalIgnoreCase);
-            if (declaredOutputs != null)
-            {
-                foreach (DynamoOutputSpec spec in declaredOutputs)
-                    declaredById[NormalizeGuid(spec.Id)] = spec;
-            }
-
-            var results = new List<DynamoEvaluatedOutput>();
-            foreach (object? node in nodes)
-            {
-                if (node == null)
-                    continue;
-
-                Type nodeType = node.GetType();
-                bool isSetAsOutput = nodeType
-                    .GetProperty("IsSetAsOutput", BindingFlags.Public | BindingFlags.Instance)
-                    ?.GetValue(node) is true;
-
-                object? guidObj = nodeType
-                    .GetProperty("GUID", BindingFlags.Public | BindingFlags.Instance)
-                    ?.GetValue(node);
-                string normalizedId = guidObj is Guid g
-                    ? g.ToString("N")
-                    : NormalizeGuid(guidObj?.ToString());
-
-                DynamoOutputSpec? declared = null;
-                bool matchesDeclared = !string.IsNullOrEmpty(normalizedId) &&
-                                       declaredById.TryGetValue(normalizedId, out declared);
-
-                if (!isSetAsOutput && !matchesDeclared)
-                    continue;
-
-                string name = !string.IsNullOrWhiteSpace(declared?.Name)
-                    ? declared!.Name
-                    : (nodeType.GetProperty("Name", BindingFlags.Public | BindingFlags.Instance)?.GetValue(node) as string)
-                      ?? "Output";
-
-                object? cachedValue = nodeType
-                    .GetProperty("CachedValue", BindingFlags.Public | BindingFlags.Instance)
-                    ?.GetValue(node);
-
-                string formatted = FormatMirrorData(cachedValue, depth: 0);
-                results.Add(new DynamoEvaluatedOutput(normalizedId, name, formatted));
-            }
-
-            return results;
-        }
-        catch (Exception ex)
-        {
-            StreamLog.Warn(Module, "Could not capture evaluated Dynamo outputs.", ex, runId);
-            return [];
-        }
-    }
-
-    private static string FormatMirrorData(object? mirrorData, int depth)
-    {
-        if (mirrorData == null)
-            return "null";
-
-        try
-        {
-            Type type = mirrorData.GetType();
-            bool isNull = type.GetProperty("IsNull", BindingFlags.Public | BindingFlags.Instance)?.GetValue(mirrorData) is true;
-            if (isNull)
-                return "null";
-
-            bool isCollection = type.GetProperty("IsCollection", BindingFlags.Public | BindingFlags.Instance)?.GetValue(mirrorData) is true;
-            if (isCollection && depth < 2)
-            {
-                MethodInfo? getElements = type.GetMethod("GetElements", BindingFlags.Public | BindingFlags.Instance, Type.EmptyTypes);
-                if (getElements?.Invoke(mirrorData, null) is IEnumerable elements)
-                {
-                    var items = new List<string>();
-                    int total = 0;
-                    foreach (object? elem in elements)
-                    {
-                        total++;
-                        if (items.Count < 20)
-                            items.Add(FormatMirrorData(elem, depth + 1));
-                    }
-
-                    if (total > 20)
-                        items.Add($"… (+{total - 20} more)");
-
-                    return "[" + string.Join(", ", items) + "]";
-                }
-            }
-
-            string? stringData = type.GetProperty("StringData", BindingFlags.Public | BindingFlags.Instance)?.GetValue(mirrorData) as string;
-            if (!string.IsNullOrEmpty(stringData))
-                return stringData;
-
-            object? data = type.GetProperty("Data", BindingFlags.Public | BindingFlags.Instance)?.GetValue(mirrorData);
-            if (data != null)
-                return Convert.ToString(data, CultureInfo.InvariantCulture) ?? string.Empty;
-
-            return mirrorData.ToString() ?? string.Empty;
-        }
-        catch
-        {
-            return mirrorData.ToString() ?? string.Empty;
-        }
-    }
-
-    private static string NormalizeGuid(string? raw)
-        => string.IsNullOrWhiteSpace(raw) ? string.Empty : raw.Trim().Replace("-", string.Empty);
-
     /// <summary>
     /// Opens the Dynamo editor window (starting it if not yet open) and loads the specified
     /// .dyn graph directly in Manual execution mode so it can be inspected or edited.
@@ -305,14 +174,6 @@ internal static class AcDynamoScriptRunner
                 startedNow = true;
             }
 
-            object? dynamoModel = binding.GetDynamoModel();
-            if (dynamoModel == null)
-            {
-                message = "Dynamo editor started, but DynamoModel was not available to open the graph automatically.";
-                StreamLog.Warn(Module, message, null, runId);
-                return false;
-            }
-
             object? view = binding.GetView();
             Window? window = view as Window;
 
@@ -320,6 +181,17 @@ internal static class AcDynamoScriptRunner
             {
                 try
                 {
+                    object? dynamoModel = binding.GetDynamoModel();
+                    if (dynamoModel == null)
+                    {
+                        StreamLog.Warn(
+                            Module,
+                            "Dynamo editor started, but DynamoModel was not available to open the graph automatically.",
+                            null,
+                            runId);
+                        return;
+                    }
+
                     InvokeOpenFileFromPath(dynamoModel, scriptPath, forceManualExecutionMode: true);
                     if (window != null)
                     {
@@ -340,11 +212,7 @@ internal static class AcDynamoScriptRunner
                 }
             }
 
-            if (window != null && !window.IsLoaded)
-            {
-                window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, OpenFileAndFocus);
-            }
-            else if (window != null && !window.Dispatcher.CheckAccess())
+            if (window != null && (startedNow || !window.IsLoaded || !window.Dispatcher.CheckAccess()))
             {
                 window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, OpenFileAndFocus);
             }
@@ -416,7 +284,7 @@ internal static class AcDynamoScriptRunner
     private static Exception Unwrap(Exception ex)
         => ex is TargetInvocationException { InnerException: not null } tie ? tie.InnerException! : ex;
 
-    private sealed class RuntimeBinding
+    internal sealed class RuntimeBinding
     {
         private readonly PropertyInfo _dynamoStarted;
         private readonly PropertyInfo? _dynamoModel;
@@ -447,9 +315,11 @@ internal static class AcDynamoScriptRunner
             _runDynamoAction = runDynamoAction;
         }
 
-        public static RuntimeBinding Resolve()
+        public static RuntimeBinding Resolve() => Resolve(ResolveRuntimeType());
+
+        internal static RuntimeBinding Resolve(Type type)
         {
-            Type type = ResolveRuntimeType();
+            ArgumentNullException.ThrowIfNull(type);
             const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
 
             PropertyInfo started = type.GetProperty("DynamoStarted", flags)
@@ -480,8 +350,10 @@ internal static class AcDynamoScriptRunner
                 binder: null,
                 types: [typeof(bool)],
                 modifiers: null);
+
+            // Note: In Civil 3D 2026 AcDynamo.dll, StartDynamo(bool) returns object (not void).
             Action<bool>? startDynamo = startDynamoMethod != null
-                ? (Action<bool>)Delegate.CreateDelegate(typeof(Action<bool>), startDynamoMethod)
+                ? BindAction1<bool>(startDynamoMethod)
                 : null;
 
             return new RuntimeBinding(
@@ -491,10 +363,48 @@ internal static class AcDynamoScriptRunner
                 type.GetProperty("Version", flags),
                 type.GetProperty("HostVersion", flags),
                 startDynamo,
-                (Action<string>)Delegate.CreateDelegate(typeof(Action<string>), runScript),
-                (Action<Action, Action, Action<IList<string>>, Action>)Delegate.CreateDelegate(
+                BindAction1<string>(runScript),
+                BindAction4(runAction));
+        }
+
+        private static Action<T> BindAction1<T>(MethodInfo method)
+        {
+            if (method.ReturnType == typeof(void))
+                return (Action<T>)Delegate.CreateDelegate(typeof(Action<T>), method);
+
+            return arg =>
+            {
+                try
+                {
+                    method.Invoke(null, [arg]);
+                }
+                catch (TargetInvocationException ex) when (ex.InnerException != null)
+                {
+                    throw ex.InnerException;
+                }
+            };
+        }
+
+        private static Action<Action, Action, Action<IList<string>>, Action> BindAction4(MethodInfo method)
+        {
+            if (method.ReturnType == typeof(void))
+            {
+                return (Action<Action, Action, Action<IList<string>>, Action>)Delegate.CreateDelegate(
                     typeof(Action<Action, Action, Action<IList<string>>, Action>),
-                    runAction));
+                    method);
+            }
+
+            return (a1, a2, a3, a4) =>
+            {
+                try
+                {
+                    method.Invoke(null, [a1, a2, a3, a4]);
+                }
+                catch (TargetInvocationException ex) when (ex.InnerException != null)
+                {
+                    throw ex.InnerException;
+                }
+            };
         }
 
         private static Type ResolveRuntimeType()

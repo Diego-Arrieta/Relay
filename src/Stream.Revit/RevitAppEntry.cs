@@ -19,7 +19,7 @@ public sealed class RevitAppEntry : IExternalApplication
 
     public Result OnStartup(UIControlledApplication application)
     {
-        string version = typeof(RevitAppEntry).Assembly.GetName().Version?.ToString() ?? "0.4.0";
+        string version = typeof(RevitAppEntry).Assembly.GetName().Version?.ToString() ?? "0.4.1";
         StreamLog.Initialize(version, hostSubdirectory: "Revit");
 
         using OperationScope scope = StreamLog.BeginOperation(

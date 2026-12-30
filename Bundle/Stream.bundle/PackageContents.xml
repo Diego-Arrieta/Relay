@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ApplicationPackage SchemaVersion="1.0"
-                    AppVersion="0.4.0"
+                    AppVersion="0.4.1"
                     ProductCode="{5E50B95F-0E7D-4D4C-9740-060C02A72492}"
                     Name="Stream"
                     Author="Diego-Arrieta"
@@ -15,7 +15,7 @@
                          SeriesMax="R25.0" />
     <ComponentEntry AppName="Stream"
                     AppType=".NET"
-                    Version="0.4.0"
+                    Version="0.4.1"
                     ModuleName="./Contents/R25.0/Stream.dll"
                     AppDescription="Stream customizable ribbon launcher and script manager."
                     LoadOnAutoCADStartup="True"
@@ -30,7 +30,7 @@
                          SeriesMax="R25.1" />
     <ComponentEntry AppName="Stream"
                     AppType=".NET"
-                    Version="0.4.0"
+                    Version="0.4.1"
                     ModuleName="./Contents/R25.1/Stream.dll"
                     AppDescription="Stream customizable ribbon launcher and script manager."
                     LoadOnAutoCADStartup="True"
@@ -45,7 +45,7 @@
                          SeriesMax="R26.0" />
     <ComponentEntry AppName="Stream"
                     AppType=".NET"
-                    Version="0.4.0"
+                    Version="0.4.1"
                     ModuleName="./Contents/R26.0/Stream.dll"
                     AppDescription="Stream customizable ribbon launcher and script manager."
                     LoadOnAutoCADStartup="True"
