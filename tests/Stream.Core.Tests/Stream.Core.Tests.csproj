@@ -14,7 +14,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Stream\Stream.csproj" />
+    <ProjectReference Include="..\..\src\Stream.Core\Stream.Core.csproj" />
+    <ProjectReference Include="..\..\src\Stream.UI\Stream.UI.csproj" />
+    <ProjectReference Include="..\..\src\Stream.Civil3D\Stream.Civil3D.csproj" />
   </ItemGroup>
 
 </Project>

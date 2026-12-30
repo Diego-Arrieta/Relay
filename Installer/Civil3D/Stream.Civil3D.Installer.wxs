@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="Stream for Civil 3D 2025-2027"
+           Manufacturer="Diego-Arrieta"
+           Version="$(var.Version)"
+           UpgradeCode="8E43D99D-93FB-4C55-9364-EBFC4D2AF9AB"
+           Scope="perUser"
+           Language="1033"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <SummaryInformation Description="Stream $(var.Version) installer for Civil 3D 2025-2027" />
+
+    <Property Id="ALLUSERS" Value="2" />
+    <Property Id="MSIINSTALLPERUSER" Value="1" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Stream for Civil 3D is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="StreamIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="StreamIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Diego-Arrieta/Stream" />
+
+    <StandardDirectory Id="AppDataFolder">
+      <Directory Id="AUTODESKDIR" Name="Autodesk">
+        <Directory Id="APPLICATIONPLUGINSDIR" Name="ApplicationPlugins">
+          <Directory Id="STREAMBUNDLEDIR" Name="Stream.bundle">
+
+            <Component Id="PackageContentsComponent" Guid="5E3C12D4-93F1-4D26-8B84-21A0E3F8A101">
+              <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="PackageContents" Type="integer" Value="1" KeyPath="yes" />
+              <File Id="PackageContentsXml" Source="$(var.SourceDir)\PackageContents.xml" />
+              <RemoveFolder Id="RemoveContentsDir" Directory="CONTENTSDIR" On="uninstall" />
+              <RemoveFolder Id="RemoveR250Dir" Directory="DIR_R250" On="uninstall" />
+              <RemoveFolder Id="RemoveR251Dir" Directory="DIR_R251" On="uninstall" />
+              <RemoveFolder Id="RemoveR260Dir" Directory="DIR_R260" On="uninstall" />
+              <RemoveFolder Id="RemoveStreamBundleDir" Directory="STREAMBUNDLEDIR" On="uninstall" />
+              <RemoveFolder Id="RemoveApplicationPluginsDir" Directory="APPLICATIONPLUGINSDIR" On="uninstall" />
+              <RemoveFolder Id="RemoveAutodeskDir" Directory="AUTODESKDIR" On="uninstall" />
+            </Component>
+
+            <Directory Id="CONTENTSDIR" Name="Contents">
+
+              <!-- Civil 3D 2025 -->
+              <Directory Id="DIR_R250" Name="R25.0">
+                <Component Id="C3D_R250_StreamDll" Guid="1F7403B2-A23F-4E91-9A1B-1C0F19A5D201">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamDll_R250" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R250_StreamDll" Source="$(var.SourceDir)\Contents\R25.0\Stream.dll" />
+                </Component>
+                <Component Id="C3D_R250_CoreDll" Guid="1F7403B2-A23F-4E91-9A1B-1C0F19A5D202">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamCoreDll_R250" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R250_CoreDll" Source="$(var.SourceDir)\Contents\R25.0\Stream.Core.dll" />
+                </Component>
+                <Component Id="C3D_R250_UiDll" Guid="1F7403B2-A23F-4E91-9A1B-1C0F19A5D203">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamUiDll_R250" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R250_UiDll" Source="$(var.SourceDir)\Contents\R25.0\Stream.UI.dll" />
+                </Component>
+                <Component Id="C3D_R250_DepsJson" Guid="1F7403B2-A23F-4E91-9A1B-1C0F19A5D204">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamDepsJson_R250" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R250_DepsJson" Source="$(var.SourceDir)\Contents\R25.0\Stream.deps.json" />
+                </Component>
+                <Component Id="C3D_R250_MvvmDll" Guid="1F7403B2-A23F-4E91-9A1B-1C0F19A5D205">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="MvvmDll_R250" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R250_MvvmDll" Source="$(var.SourceDir)\Contents\R25.0\CommunityToolkit.Mvvm.dll" />
+                </Component>
+              </Directory>
+
+              <!-- Civil 3D 2026 -->
+              <Directory Id="DIR_R251" Name="R25.1">
+                <Component Id="C3D_R251_StreamDll" Guid="2F7403B2-A23F-4E91-9A1B-1C0F19A5D301">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamDll_R251" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R251_StreamDll" Source="$(var.SourceDir)\Contents\R25.1\Stream.dll" />
+                </Component>
+                <Component Id="C3D_R251_CoreDll" Guid="2F7403B2-A23F-4E91-9A1B-1C0F19A5D302">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamCoreDll_R251" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R251_CoreDll" Source="$(var.SourceDir)\Contents\R25.1\Stream.Core.dll" />
+                </Component>
+                <Component Id="C3D_R251_UiDll" Guid="2F7403B2-A23F-4E91-9A1B-1C0F19A5D303">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamUiDll_R251" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R251_UiDll" Source="$(var.SourceDir)\Contents\R25.1\Stream.UI.dll" />
+                </Component>
+                <Component Id="C3D_R251_DepsJson" Guid="2F7403B2-A23F-4E91-9A1B-1C0F19A5D304">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamDepsJson_R251" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R251_DepsJson" Source="$(var.SourceDir)\Contents\R25.1\Stream.deps.json" />
+                </Component>
+                <Component Id="C3D_R251_MvvmDll" Guid="2F7403B2-A23F-4E91-9A1B-1C0F19A5D305">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="MvvmDll_R251" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R251_MvvmDll" Source="$(var.SourceDir)\Contents\R25.1\CommunityToolkit.Mvvm.dll" />
+                </Component>
+              </Directory>
+
+              <!-- Civil 3D 2027 -->
+              <Directory Id="DIR_R260" Name="R26.0">
+                <Component Id="C3D_R260_StreamDll" Guid="3F7403B2-A23F-4E91-9A1B-1C0F19A5D401">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamDll_R260" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R260_StreamDll" Source="$(var.SourceDir)\Contents\R26.0\Stream.dll" />
+                </Component>
+                <Component Id="C3D_R260_CoreDll" Guid="3F7403B2-A23F-4E91-9A1B-1C0F19A5D402">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamCoreDll_R260" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R260_CoreDll" Source="$(var.SourceDir)\Contents\R26.0\Stream.Core.dll" />
+                </Component>
+                <Component Id="C3D_R260_UiDll" Guid="3F7403B2-A23F-4E91-9A1B-1C0F19A5D403">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamUiDll_R260" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R260_UiDll" Source="$(var.SourceDir)\Contents\R26.0\Stream.UI.dll" />
+                </Component>
+                <Component Id="C3D_R260_DepsJson" Guid="3F7403B2-A23F-4E91-9A1B-1C0F19A5D404">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="StreamDepsJson_R260" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R260_DepsJson" Source="$(var.SourceDir)\Contents\R26.0\Stream.deps.json" />
+                </Component>
+                <Component Id="C3D_R260_MvvmDll" Guid="3F7403B2-A23F-4E91-9A1B-1C0F19A5D405">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Components" Name="MvvmDll_R260" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_R260_MvvmDll" Source="$(var.SourceDir)\Contents\R26.0\CommunityToolkit.Mvvm.dll" />
+                </Component>
+              </Directory>
+
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="ProductFeature" Title="Stream for Civil 3D" Level="1">
+      <ComponentRef Id="PackageContentsComponent" />
+      <ComponentRef Id="C3D_R250_StreamDll" />
+      <ComponentRef Id="C3D_R250_CoreDll" />
+      <ComponentRef Id="C3D_R250_UiDll" />
+      <ComponentRef Id="C3D_R250_DepsJson" />
+      <ComponentRef Id="C3D_R250_MvvmDll" />
+      <ComponentRef Id="C3D_R251_StreamDll" />
+      <ComponentRef Id="C3D_R251_CoreDll" />
+      <ComponentRef Id="C3D_R251_UiDll" />
+      <ComponentRef Id="C3D_R251_DepsJson" />
+      <ComponentRef Id="C3D_R251_MvvmDll" />
+      <ComponentRef Id="C3D_R260_StreamDll" />
+      <ComponentRef Id="C3D_R260_CoreDll" />
+      <ComponentRef Id="C3D_R260_UiDll" />
+      <ComponentRef Id="C3D_R260_DepsJson" />
+      <ComponentRef Id="C3D_R260_MvvmDll" />
+    </Feature>
+
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <ui:WixUI Id="WixUI_Minimal" />
+  </Package>
+
+</Wix>

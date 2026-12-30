@@ -1,6 +1,11 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stream.Core/Stream.Core.csproj" />
+    <Project Path="src/Stream.UI/Stream.UI.csproj" />
+    <Project Path="src/Stream.Civil3D/Stream.Civil3D.csproj" />
+    <Project Path="src/Stream.Revit/Stream.Revit.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Stream.Core.Tests/Stream.Core.Tests.csproj" />
   </Folder>
-  <Project Path="Stream/Stream.csproj" />
 </Solution>

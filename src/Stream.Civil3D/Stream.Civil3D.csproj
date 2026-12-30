@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AcadSeries Condition="'$(AcadSeries)' == ''">R25.1</AcadSeries>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Stream</RootNamespace>
+    <AssemblyName>Stream</AssemblyName>
+    <AssemblyTitle>Stream for Civil 3D</AssemblyTitle>
+    <Description>Stream for Civil 3D 2025-2027: customizable ribbon launcher for Dynamo (.dyn), AutoLISP (.lsp/.vlx), scripts (.scr), and AutoCAD/Civil 3D commands.</Description>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <!-- Civil 3D series -> AutoCAD.NET package version (AdWindows/AcWindows come from the package). -->
+  <PropertyGroup>
+    <AutoCadNetVersion Condition="'$(AcadSeries)' == 'R25.0'">25.0.2</AutoCadNetVersion>
+    <AutoCadNetVersion Condition="'$(AcadSeries)' == 'R25.1'">25.1.1</AutoCadNetVersion>
+    <AutoCadNetVersion Condition="'$(AcadSeries)' == 'R26.0'">26.0.0</AutoCadNetVersion>
+    <AutoCadNetVersion Condition="'$(AutoCadNetVersion)' == ''">25.1.1</AutoCadNetVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="AcadSeries" Value="$(AcadSeries)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="$(AutoCadNetVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stream.Core\Stream.Core.csproj" />
+    <ProjectReference Include="..\Stream.UI\Stream.UI.csproj" />
+  </ItemGroup>
+
+  <!-- Embed runtime dependencies (Stream.Core, Stream.UI, CommunityToolkit.Mvvm) into Stream.dll for single-DLL resilience. -->
+  <Target Name="EmbedRuntimeDependencies" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <_PluginDependency Include="@(ReferenceCopyLocalPaths)"
+                         Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll' AND '%(ReferenceCopyLocalPaths.Filename)' != 'Stream'" />
+    </ItemGroup>
+    <ItemGroup>
+      <EmbeddedResource Include="@(_PluginDependency)">
+        <LogicalName>Stream.deps.%(_PluginDependency.Filename).dll</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+    <Message Importance="high"
+             Text="EmbedRuntimeDependencies embeds: @(_PluginDependency->'%(Filename)', ', ')" />
+  </Target>
+
+</Project>

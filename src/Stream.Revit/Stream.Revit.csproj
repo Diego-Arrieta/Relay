@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RevitVersion Condition="'$(RevitVersion)' == ''">2026</RevitVersion>
+    <TargetFramework Condition="'$(RevitVersion)' == '2025' OR '$(RevitVersion)' == '2026'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' == '2027'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Stream.Revit</RootNamespace>
+    <AssemblyName>Stream.Revit</AssemblyName>
+    <AssemblyTitle>Stream for Revit</AssemblyTitle>
+    <Description>Stream for Revit 2025-2027: customizable ribbon launcher for Dynamo (.dyn) and native Revit commands.</Description>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RevitApiVersion Condition="'$(RevitVersion)' == '2025'">2025.4.60</RevitApiVersion>
+    <RevitApiVersion Condition="'$(RevitVersion)' == '2026'">2026.4.10</RevitApiVersion>
+    <RevitApiVersion Condition="'$(RevitVersion)' == '2027'">2027.4.0</RevitApiVersion>
+    <RevitApiVersion Condition="'$(RevitApiVersion)' == ''">2026.4.10</RevitApiVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="RevitVersion" Value="$(RevitVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitApiVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitApiVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Nice3point.Revit.Api.AdWindows" Version="$(RevitApiVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stream.Core\Stream.Core.csproj" />
+    <ProjectReference Include="..\Stream.UI\Stream.UI.csproj" />
+  </ItemGroup>
+
+  <!-- Embed runtime dependencies (Stream.Core, Stream.UI, CommunityToolkit.Mvvm) into Stream.Revit.dll for resilient loading. -->
+  <Target Name="EmbedRuntimeDependencies" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <_PluginDependency Include="@(ReferenceCopyLocalPaths)"
+                         Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll' AND '%(ReferenceCopyLocalPaths.Filename)' != 'Stream.Revit'" />
+    </ItemGroup>
+    <ItemGroup>
+      <EmbeddedResource Include="@(_PluginDependency)">
+        <LogicalName>Stream.Revit.deps.%(_PluginDependency.Filename).dll</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+    <Message Importance="high"
+             Text="EmbedRuntimeDependencies embeds: @(_PluginDependency->'%(Filename)', ', ')" />
+  </Target>
+
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Stream.Core</RootNamespace>
+    <AssemblyName>Stream.Core</AssemblyName>
+    <AssemblyTitle>Stream.Core</AssemblyTitle>
+    <Description>Shared core library for Stream (Civil 3D and Revit): models, storage, .stream packages, diagnostics, Dynamo parsing/patching/preflight, and ribbon layout planner.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Stream.Core.Tests" />
+    <InternalsVisibleTo Include="Stream" />
+    <InternalsVisibleTo Include="Stream.Revit" />
+  </ItemGroup>
+
+</Project>

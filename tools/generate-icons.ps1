@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
-$outDir = Join-Path $repoRoot "Stream\Resources\Icons"
+$outDir = Join-Path $repoRoot "src\Stream.UI\Resources\Icons"
 if (-not (Test-Path $outDir)) {
     New-Item -ItemType Directory -Path $outDir | Out-Null
 }
@@ -495,6 +495,118 @@ Save-Icon "ICO_STAR" {
     $cf = New-Brush $C_Orange
     Fill-Circle $g $cf 16 16 3.0 $s
     $cf.Dispose()
+}
+
+# ===========================================================================
+# Built-in Revit Script Icon Gallery (8)
+# ===========================================================================
+Save-Icon "ICO_WALL" {
+    param($g, $s, $sw)
+    $bf = New-Brush $C_BlueFill; $bp = New-RoundPen $C_BlueStroke $sw $s
+    Fill-RoundRect $g $bf 4 7 24 18 1.5 $s
+    Draw-RoundRect $g $bp 4 7 24 18 1.5 $s
+    $g.DrawLine($bp, (New-Pt 4 13 $s), (New-Pt 28 13 $s))
+    $g.DrawLine($bp, (New-Pt 4 19 $s), (New-Pt 28 19 $s))
+    $g.DrawLine($bp, (New-Pt 12 7 $s), (New-Pt 12 13 $s))
+    $g.DrawLine($bp, (New-Pt 20 13 $s), (New-Pt 20 19 $s))
+    $g.DrawLine($bp, (New-Pt 12 19 $s), (New-Pt 12 25 $s))
+    $bf.Dispose(); $bp.Dispose()
+    $ob = New-Brush $C_Orange
+    Fill-RoundRect $g $ob 20.5 7.5 7 5 0.8 $s
+    $ob.Dispose()
+}
+
+Save-Icon "ICO_VIEW" {
+    param($g, $s, $sw)
+    $bf = New-Brush $C_BlueFill; $bp = New-RoundPen $C_BlueStroke $sw $s
+    $pts = New-Pts @(@(3,16),@(9,9),@(16,7),@(23,9),@(29,16),@(23,23),@(16,25),@(9,23)) $s
+    $g.FillClosedCurve($bf, $pts)
+    $g.DrawClosedCurve($bp, $pts)
+    $bf.Dispose(); $bp.Dispose()
+    $of = New-Brush $C_Orange; $op = New-RoundPen $C_OrangeDark 1.3 $s
+    Fill-Circle $g $of 16 16 4.4 $s; Draw-Circle $g $op 16 16 4.4 $s
+    $of.Dispose(); $op.Dispose()
+    $w = New-Brush $C_White
+    Fill-Circle $g $w 17.4 14.6 1.5 $s
+    $w.Dispose()
+}
+
+Save-Icon "ICO_SHEET" {
+    param($g, $s, $sw)
+    Draw-Card $g 3.5 5 25 22 $s $sw $false
+    $bp = New-RoundPen $C_BlueStroke 1.6 $s
+    $g.DrawLine($bp, (New-Pt 22 5 $s), (New-Pt 22 27 $s))
+    $g.DrawLine($bp, (New-Pt 22 19 $s), (New-Pt 28.5 19 $s))
+    $g.DrawLine($bp, (New-Pt 7 10 $s), (New-Pt 18.5 10 $s))
+    $g.DrawLine($bp, (New-Pt 7 14.5 $s), (New-Pt 18.5 14.5 $s))
+    $bp.Dispose()
+    $ob = New-Brush $C_Orange
+    Fill-RoundRect $g $ob 23.2 20.5 4.2 5 0.8 $s
+    $ob.Dispose()
+}
+
+Save-Icon "ICO_FAMILY" {
+    param($g, $s, $sw)
+    $bf = New-Brush $C_BlueFill; $bp = New-RoundPen $C_BlueStroke $sw $s
+    $of = New-Brush $C_OrangeSoft; $op = New-RoundPen $C_OrangeDark 1.7 $s
+    Fill-RoundRect $g $bf 4 4 11 11 2.0 $s; Draw-RoundRect $g $bp 4 4 11 11 2.0 $s
+    Fill-RoundRect $g $bf 4 17 11 11 2.0 $s; Draw-RoundRect $g $bp 4 17 11 11 2.0 $s
+    Fill-RoundRect $g $bf 17 17 11 11 2.0 $s; Draw-RoundRect $g $bp 17 17 11 11 2.0 $s
+    Fill-RoundRect $g $of 17 4 11 11 2.0 $s; Draw-RoundRect $g $op 17 4 11 11 2.0 $s
+    $bf.Dispose(); $bp.Dispose(); $of.Dispose(); $op.Dispose()
+}
+
+Save-Icon "ICO_PARAM" {
+    param($g, $s, $sw)
+    $bp = New-RoundPen $C_BlueStroke 2.2 $s
+    $g.DrawLine($bp, (New-Pt 5 9 $s), (New-Pt 27 9 $s))
+    $g.DrawLine($bp, (New-Pt 5 16 $s), (New-Pt 27 16 $s))
+    $g.DrawLine($bp, (New-Pt 5 23 $s), (New-Pt 27 23 $s))
+    $bp.Dispose()
+    $bf = New-Brush $C_BlueFill; $bs = New-RoundPen $C_BlueStroke 1.8 $s
+    $of = New-Brush $C_Orange; $os = New-RoundPen $C_OrangeDark 1.4 $s
+    Fill-Circle $g $of 11 9 3.4 $s; Draw-Circle $g $os 11 9 3.4 $s
+    Fill-Circle $g $bf 21 16 3.4 $s; Draw-Circle $g $bs 21 16 3.4 $s
+    Fill-Circle $g $of 14 23 3.4 $s; Draw-Circle $g $os 14 23 3.4 $s
+    $bf.Dispose(); $bs.Dispose(); $of.Dispose(); $os.Dispose()
+}
+
+Save-Icon "ICO_MEP" {
+    param($g, $s, $sw)
+    $bp = New-RoundPen $C_BlueStroke 4.2 $s
+    $g.DrawLines($bp, (New-Pts @(@(5,22),@(13,22),@(13,10),@(26,10)) $s))
+    $bp.Dispose()
+    $bf = New-RoundPen $C_BlueFill 1.4 $s
+    $g.DrawLines($bf, (New-Pts @(@(5,22),@(13,22),@(13,10),@(26,10)) $s))
+    $bf.Dispose()
+    $of = New-Brush $C_Orange; $op = New-RoundPen $C_OrangeDark 1.3 $s
+    Fill-Circle $g $of 24 22 4.2 $s; Draw-Circle $g $op 24 22 4.2 $s
+    $of.Dispose(); $op.Dispose()
+}
+
+Save-Icon "ICO_STRUCT" {
+    param($g, $s, $sw)
+    $bf = New-Brush $C_BlueFill; $bp = New-RoundPen $C_BlueStroke $sw $s
+    $pts = New-Pts @(@(6,5),@(26,5),@(26,10),@(19,10),@(19,22),@(26,22),@(26,27),@(6,27),@(6,22),@(13,22),@(13,10),@(6,10)) $s
+    $g.FillPolygon($bf, $pts); $g.DrawPolygon($bp, $pts)
+    $bf.Dispose(); $bp.Dispose()
+    $ob = New-Brush $C_Orange
+    Fill-RoundRect $g $ob 13.8 11 4.4 10 0.8 $s
+    $ob.Dispose()
+}
+
+Save-Icon "ICO_ROOM" {
+    param($g, $s, $sw)
+    $bf = New-Brush $C_BlueFill; $bp = New-RoundPen $C_BlueStroke $sw $s
+    Fill-RoundRect $g $bf 4 5 24 22 1.8 $s
+    Draw-RoundRect $g $bp 4 5 24 22 1.8 $s
+    $g.DrawLine($bp, (New-Pt 16 5 $s), (New-Pt 16 14 $s))
+    $g.DrawLine($bp, (New-Pt 4 16 $s), (New-Pt 11 16 $s))
+    $bf.Dispose(); $bp.Dispose()
+    $ob = New-Brush $C_Orange; $op = New-RoundPen $C_OrangeDark 1.3 $s
+    Fill-RoundRect $g $ob 18 17 8 7 1.2 $s
+    Draw-RoundRect $g $op 18 17 8 7 1.2 $s
+    $ob.Dispose(); $op.Dispose()
 }
 
 $count = (Get-ChildItem $outDir -Filter "*.png").Count

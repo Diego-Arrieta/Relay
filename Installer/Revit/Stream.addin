@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Stream for Revit</Name>
+    <Assembly>Stream\Stream.Revit.dll</Assembly>
+    <FullClassName>Stream.Revit.RevitAppEntry</FullClassName>
+    <ClientId>A4B97E12-6D31-4C5E-9A2B-8F14C7E3D201</ClientId>
+    <VendorId>DiegoArrieta</VendorId>
+    <VendorDescription>Diego-Arrieta — https://github.com/Diego-Arrieta/Stream</VendorDescription>
+  </AddIn>
+</RevitAddIns>

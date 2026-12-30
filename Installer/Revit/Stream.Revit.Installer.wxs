@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="Stream for Revit 2025-2027"
+           Manufacturer="Diego-Arrieta"
+           Version="$(var.Version)"
+           UpgradeCode="7C9D4A11-2E5B-48F0-B734-91D52E60C8A2"
+           Scope="perUser"
+           Language="1033"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <SummaryInformation Description="Stream $(var.Version) installer for Revit 2025-2027" />
+
+    <Property Id="ALLUSERS" Value="2" />
+    <Property Id="MSIINSTALLPERUSER" Value="1" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Stream for Revit is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="StreamRevitIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="StreamRevitIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Diego-Arrieta/Stream" />
+
+    <StandardDirectory Id="AppDataFolder">
+      <Directory Id="AUTODESKDIR" Name="Autodesk">
+        <Directory Id="REVITDIR" Name="Revit">
+          <Directory Id="ADDINSDIR" Name="Addins">
+
+            <!-- Revit 2025 -->
+            <Directory Id="DIR_2025" Name="2025">
+              <Component Id="RVT_2025_Addin" Guid="A1010001-5B4C-4D2E-9F1A-100000000201">
+                <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="Addin_2025" Type="integer" Value="1" KeyPath="yes" />
+                <File Id="File_2025_Addin" Source="$(var.SourceDir)\2025\Stream.addin" />
+                <RemoveFolder Id="RemoveRvt2025StreamDir" Directory="DIR_2025_STREAM" On="uninstall" />
+                <RemoveFolder Id="RemoveRvt2025Dir" Directory="DIR_2025" On="uninstall" />
+                <RemoveFolder Id="RemoveAddinsDir" Directory="ADDINSDIR" On="uninstall" />
+                <RemoveFolder Id="RemoveRevitDir" Directory="REVITDIR" On="uninstall" />
+                <RemoveFolder Id="RemoveAutodeskDir" Directory="AUTODESKDIR" On="uninstall" />
+              </Component>
+              <Directory Id="DIR_2025_STREAM" Name="Stream">
+                <Component Id="RVT_2025_RevitDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000202">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="RevitDll_2025" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2025_RevitDll" Source="$(var.SourceDir)\2025\Stream\Stream.Revit.dll" />
+                </Component>
+                <Component Id="RVT_2025_CoreDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000203">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="CoreDll_2025" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2025_CoreDll" Source="$(var.SourceDir)\2025\Stream\Stream.Core.dll" />
+                </Component>
+                <Component Id="RVT_2025_UiDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000204">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="UiDll_2025" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2025_UiDll" Source="$(var.SourceDir)\2025\Stream\Stream.UI.dll" />
+                </Component>
+                <Component Id="RVT_2025_DepsJson" Guid="A1010001-5B4C-4D2E-9F1A-100000000205">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="DepsJson_2025" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2025_DepsJson" Source="$(var.SourceDir)\2025\Stream\Stream.Revit.deps.json" />
+                </Component>
+                <Component Id="RVT_2025_MvvmDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000206">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="MvvmDll_2025" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2025_MvvmDll" Source="$(var.SourceDir)\2025\Stream\CommunityToolkit.Mvvm.dll" />
+                </Component>
+              </Directory>
+            </Directory>
+
+            <!-- Revit 2026 -->
+            <Directory Id="DIR_2026" Name="2026">
+              <Component Id="RVT_2026_Addin" Guid="A1010001-5B4C-4D2E-9F1A-100000000301">
+                <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="Addin_2026" Type="integer" Value="1" KeyPath="yes" />
+                <File Id="File_2026_Addin" Source="$(var.SourceDir)\2026\Stream.addin" />
+                <RemoveFolder Id="RemoveRvt2026StreamDir" Directory="DIR_2026_STREAM" On="uninstall" />
+                <RemoveFolder Id="RemoveRvt2026Dir" Directory="DIR_2026" On="uninstall" />
+              </Component>
+              <Directory Id="DIR_2026_STREAM" Name="Stream">
+                <Component Id="RVT_2026_RevitDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000302">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="RevitDll_2026" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2026_RevitDll" Source="$(var.SourceDir)\2026\Stream\Stream.Revit.dll" />
+                </Component>
+                <Component Id="RVT_2026_CoreDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000303">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="CoreDll_2026" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2026_CoreDll" Source="$(var.SourceDir)\2026\Stream\Stream.Core.dll" />
+                </Component>
+                <Component Id="RVT_2026_UiDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000304">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="UiDll_2026" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2026_UiDll" Source="$(var.SourceDir)\2026\Stream\Stream.UI.dll" />
+                </Component>
+                <Component Id="RVT_2026_DepsJson" Guid="A1010001-5B4C-4D2E-9F1A-100000000305">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="DepsJson_2026" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2026_DepsJson" Source="$(var.SourceDir)\2026\Stream\Stream.Revit.deps.json" />
+                </Component>
+                <Component Id="RVT_2026_MvvmDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000306">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="MvvmDll_2026" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2026_MvvmDll" Source="$(var.SourceDir)\2026\Stream\CommunityToolkit.Mvvm.dll" />
+                </Component>
+              </Directory>
+            </Directory>
+
+            <!-- Revit 2027 -->
+            <Directory Id="DIR_2027" Name="2027">
+              <Component Id="RVT_2027_Addin" Guid="A1010001-5B4C-4D2E-9F1A-100000000401">
+                <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="Addin_2027" Type="integer" Value="1" KeyPath="yes" />
+                <File Id="File_2027_Addin" Source="$(var.SourceDir)\2027\Stream.addin" />
+                <RemoveFolder Id="RemoveRvt2027StreamDir" Directory="DIR_2027_STREAM" On="uninstall" />
+                <RemoveFolder Id="RemoveRvt2027Dir" Directory="DIR_2027" On="uninstall" />
+              </Component>
+              <Directory Id="DIR_2027_STREAM" Name="Stream">
+                <Component Id="RVT_2027_RevitDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000402">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="RevitDll_2027" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2027_RevitDll" Source="$(var.SourceDir)\2027\Stream\Stream.Revit.dll" />
+                </Component>
+                <Component Id="RVT_2027_CoreDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000403">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="CoreDll_2027" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2027_CoreDll" Source="$(var.SourceDir)\2027\Stream\Stream.Core.dll" />
+                </Component>
+                <Component Id="RVT_2027_UiDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000404">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="UiDll_2027" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2027_UiDll" Source="$(var.SourceDir)\2027\Stream\Stream.UI.dll" />
+                </Component>
+                <Component Id="RVT_2027_DepsJson" Guid="A1010001-5B4C-4D2E-9F1A-100000000405">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="DepsJson_2027" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2027_DepsJson" Source="$(var.SourceDir)\2027\Stream\Stream.Revit.deps.json" />
+                </Component>
+                <Component Id="RVT_2027_MvvmDll" Guid="A1010001-5B4C-4D2E-9F1A-100000000406">
+                  <RegistryValue Root="HKCU" Key="Software\Diego-Arrieta\Stream\Revit\Components" Name="MvvmDll_2027" Type="integer" Value="1" KeyPath="yes" />
+                  <File Id="File_2027_MvvmDll" Source="$(var.SourceDir)\2027\Stream\CommunityToolkit.Mvvm.dll" />
+                </Component>
+              </Directory>
+            </Directory>
+
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="ProductFeature" Title="Stream for Revit" Level="1">
+      <ComponentRef Id="RVT_2025_Addin" />
+      <ComponentRef Id="RVT_2025_RevitDll" />
+      <ComponentRef Id="RVT_2025_CoreDll" />
+      <ComponentRef Id="RVT_2025_UiDll" />
+      <ComponentRef Id="RVT_2025_DepsJson" />
+      <ComponentRef Id="RVT_2025_MvvmDll" />
+      <ComponentRef Id="RVT_2026_Addin" />
+      <ComponentRef Id="RVT_2026_RevitDll" />
+      <ComponentRef Id="RVT_2026_CoreDll" />
+      <ComponentRef Id="RVT_2026_UiDll" />
+      <ComponentRef Id="RVT_2026_DepsJson" />
+      <ComponentRef Id="RVT_2026_MvvmDll" />
+      <ComponentRef Id="RVT_2027_Addin" />
+      <ComponentRef Id="RVT_2027_RevitDll" />
+      <ComponentRef Id="RVT_2027_CoreDll" />
+      <ComponentRef Id="RVT_2027_UiDll" />
+      <ComponentRef Id="RVT_2027_DepsJson" />
+      <ComponentRef Id="RVT_2027_MvvmDll" />
+    </Feature>
+
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <ui:WixUI Id="WixUI_Minimal" />
+  </Package>
+
+</Wix>

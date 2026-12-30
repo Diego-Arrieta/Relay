@@ -10,9 +10,9 @@ if not errorlevel 1 (
     echo.
 )
 
-echo [1/3] Building Stream (Release) for Civil 3D 2025, 2026 and 2027...
+echo [1/3] Building Stream for Civil 3D (Release) for Civil 3D 2025, 2026 and 2027...
 for %%S in (R25.0 R25.1 R26.0) do (
-    dotnet build "%REPO%\Stream\Stream.csproj" -c Release -p:AcadSeries=%%S --nologo
+    dotnet build "%REPO%\src\Stream.Civil3D\Stream.Civil3D.csproj" -c Release -p:AcadSeries=%%S --nologo
     if errorlevel 1 goto :error
 )
 
@@ -25,9 +25,9 @@ echo [3/3] Copying Stream.dll and dependencies per Civil 3D series...
 for %%S in (R25.0 R25.1 R26.0) do (
     if not exist "%DEST%\Contents\%%S" mkdir "%DEST%\Contents\%%S"
     if errorlevel 1 goto :error
-    copy /y "%REPO%\Stream\bin\%%S\Release\net10.0-windows\*.dll" "%DEST%\Contents\%%S\" >nul
+    copy /y "%REPO%\src\Stream.Civil3D\bin\%%S\Release\net10.0-windows\*.dll" "%DEST%\Contents\%%S\" >nul
     if errorlevel 1 goto :error
-    copy /y "%REPO%\Stream\bin\%%S\Release\net10.0-windows\Stream.deps.json" "%DEST%\Contents\%%S\" >nul
+    copy /y "%REPO%\src\Stream.Civil3D\bin\%%S\Release\net10.0-windows\Stream.deps.json" "%DEST%\Contents\%%S\" >nul
     if errorlevel 1 goto :error
 )
 

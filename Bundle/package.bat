@@ -3,11 +3,11 @@ setlocal
 set REPO=%~dp0..
 set STAGE=%REPO%\dist
 set BUNDLE=%STAGE%\Stream.bundle
-set ZIP=%STAGE%\Stream.zip
+set ZIP=%STAGE%\Stream-Civil3D.zip
 
-echo [1/3] Building Stream (Release) for Civil 3D 2025, 2026 and 2027...
+echo [1/3] Building Stream for Civil 3D (Release) for Civil 3D 2025, 2026 and 2027...
 for %%S in (R25.0 R25.1 R26.0) do (
-    dotnet build "%REPO%\Stream\Stream.csproj" -c Release -p:AcadSeries=%%S --nologo
+    dotnet build "%REPO%\src\Stream.Civil3D\Stream.Civil3D.csproj" -c Release -p:AcadSeries=%%S --nologo
     if errorlevel 1 goto :error
 )
 
@@ -20,9 +20,9 @@ if errorlevel 1 goto :error
 for %%S in (R25.0 R25.1 R26.0) do (
     mkdir "%BUNDLE%\Contents\%%S"
     if errorlevel 1 goto :error
-    copy /y "%REPO%\Stream\bin\%%S\Release\net10.0-windows\*.dll" "%BUNDLE%\Contents\%%S\" >nul
+    copy /y "%REPO%\src\Stream.Civil3D\bin\%%S\Release\net10.0-windows\*.dll" "%BUNDLE%\Contents\%%S\" >nul
     if errorlevel 1 goto :error
-    copy /y "%REPO%\Stream\bin\%%S\Release\net10.0-windows\Stream.deps.json" "%BUNDLE%\Contents\%%S\" >nul
+    copy /y "%REPO%\src\Stream.Civil3D\bin\%%S\Release\net10.0-windows\Stream.deps.json" "%BUNDLE%\Contents\%%S\" >nul
     if errorlevel 1 goto :error
 )
 
