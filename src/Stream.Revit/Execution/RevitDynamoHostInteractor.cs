@@ -179,20 +179,48 @@ public sealed class RevitDynamoHostInteractor : IDynamoHostInteractor
                 _ => null,
             };
 
-            if (items == null || items.Count == 0)
-                return null;
+            if (items != null && items.Count > 0)
+            {
+                return items
+                    .Where(s => !string.IsNullOrWhiteSpace(s))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(s => s, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+            }
 
-            return items
-                .Where(s => !string.IsNullOrWhiteSpace(s))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .OrderBy(s => s, StringComparer.OrdinalIgnoreCase)
-                .ToList();
+            IReadOnlyList<string>? reflected = DynamoDropdownResolver.TryQueryItems(
+                concreteType,
+                GetRevitDynamoProbeDirectories());
+            return reflected is { Count: > 0 } ? reflected : null;
         }
         catch (Exception ex)
         {
             StreamLog.Warn(LogModule, $"Could not refresh live Revit choices for '{shortName}'; falling back to .dyn list.", ex);
             return null;
         }
+    }
+
+    private IReadOnlyList<string> GetRevitDynamoProbeDirectories()
+    {
+        var candidates = new List<string>();
+        try
+        {
+            string version = _uiDoc.Document.Application.VersionNumber;
+            string dynRoot = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                "Autodesk",
+                $"Revit {version}",
+                "AddIns",
+                "DynamoForRevit");
+
+            candidates.Add(Path.Combine(dynRoot, "Revit", "nodes"));
+            candidates.Add(Path.Combine(dynRoot, "Revit"));
+            candidates.Add(Path.Combine(dynRoot, "nodes"));
+            candidates.Add(dynRoot);
+        }
+        catch { }
+
+        return candidates.Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
     private static HostObjectPickResult DescribeElement(Element el)

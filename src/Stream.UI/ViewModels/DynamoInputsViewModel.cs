@@ -47,9 +47,19 @@ public sealed partial class DynamoInputItemViewModel : ObservableObject
             Choices = liveChoices;
             IsLiveDocumentChoices = true;
         }
+        else if (spec.Choices is { Count: > 0 })
+        {
+            Choices = spec.Choices;
+            IsLiveDocumentChoices = false;
+        }
+        else if (Kind == DynamoInputKind.Dropdown && !string.IsNullOrWhiteSpace(spec.DefaultValue))
+        {
+            Choices = [spec.DefaultValue];
+            IsLiveDocumentChoices = false;
+        }
         else
         {
-            Choices = spec.Choices ?? [];
+            Choices = [];
             IsLiveDocumentChoices = false;
         }
 
