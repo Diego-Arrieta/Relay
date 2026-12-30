@@ -1,0 +1,27 @@
+<Project>
+
+  <!--
+    Stream build flavors (Civil 3D series -> AutoCAD.NET NuGet package):
+      R25.0 = Civil 3D 2025 (AutoCAD.NET 25.0.2)
+      R25.1 = Civil 3D 2026 (AutoCAD.NET 25.1.1)  [default]
+      R26.0 = Civil 3D 2027 (AutoCAD.NET 26.0.0)
+    Override with: dotnet build Stream\Stream.csproj -p:AcadSeries=R25.0
+    Output/intermediate folders are split per series so the flavors never clobber each other.
+  -->
+  <PropertyGroup>
+    <AcadSeries Condition="'$(AcadSeries)' == ''">R25.1</AcadSeries>
+    <!-- Exclude every series folder from default item globs (applies to the WPF _wpftmp project too). -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!--
+    WPF generates a temporary _wpftmp project that re-evaluates Directory.Build.props; moving its
+    intermediate/output roots breaks the generated g.cs items. Keep per-series folders for the
+    regular projects only.
+  -->
+  <PropertyGroup Condition="!$(MSBuildProjectName.EndsWith('_wpftmp'))">
+    <BaseIntermediateOutputPath>obj\$(AcadSeries)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\$(AcadSeries)\</BaseOutputPath>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,40 @@
+<ResourceDictionary x:Class="Stream.Core.Ui.AutodeskTheme.DarkTheme"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Autodesk Dark Slate / Civil 3D Palette -->
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#222933" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#2D3540" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#37414F" />
+    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#1B2129" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#475363" />
+    <SolidColorBrush x:Key="SubtleBorderBrush" Color="#3A4452" />
+
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F5F7FA" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#B9C4D0" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#8896A6" />
+
+    <!-- Autodesk Brand Blue Accent (#0696D7) -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#0696D7" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#1AA7E8" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#057DB3" />
+    <SolidColorBrush x:Key="AccentSubtleBrush" Color="#1B3E54" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFF" />
+
+    <!-- Highlight Orange (matches icon accent) -->
+    <SolidColorBrush x:Key="HighlightOrangeBrush" Color="#F2721C" />
+
+    <!-- Interactive / List States -->
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#324152" />
+    <SolidColorBrush x:Key="RowSelectedBrush" Color="#1C4E6E" />
+    <SolidColorBrush x:Key="DirtyCellBrush" Color="#473B1F" />
+    <SolidColorBrush x:Key="DirtyCellBorderBrush" Color="#FAA21B" />
+
+    <!-- Semantic / Status -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#44B77B" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#FAA21B" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#EB5555" />
+    <SolidColorBrush x:Key="InfoBannerBrush" Color="#1B3A4E" />
+    <SolidColorBrush x:Key="SuccessBannerBrush" Color="#1B3D2D" />
+    <SolidColorBrush x:Key="WarningBannerBrush" Color="#453519" />
+    <SolidColorBrush x:Key="ErrorBannerBrush" Color="#4A2125" />
+</ResourceDictionary>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0"
+                    AppVersion="0.3.2"
+                    ProductCode="{5E50B95F-0E7D-4D4C-9740-060C02A72492}"
+                    Name="Stream"
+                    Author="Diego-Arrieta"
+                    Description="Stream: customizable ribbon launcher for Dynamo (.dyn), AutoLISP (.lsp/.vlx), scripts (.scr), and Civil 3D commands."
+                    SupportedLocales="en-US;es-ES">
+
+  <!-- Civil 3D 2025 (AutoCAD R25.0, .NET 10) -->
+  <Components Description="Civil 3D 2025 (x64)">
+    <RuntimeRequirements OS="Win64"
+                         Platform="AutoCAD*"
+                         SeriesMin="R25.0"
+                         SeriesMax="R25.0" />
+    <ComponentEntry AppName="Stream"
+                    AppType=".NET"
+                    Version="0.3.2"
+                    ModuleName="./Contents/R25.0/Stream.dll"
+                    AppDescription="Stream customizable ribbon launcher and script manager."
+                    LoadOnAutoCADStartup="True"
+                    LoadOnCommandInvocation="False" />
+  </Components>
+
+  <!-- Civil 3D 2026 (AutoCAD R25.1, .NET 10) -->
+  <Components Description="Civil 3D 2026 (x64)">
+    <RuntimeRequirements OS="Win64"
+                         Platform="AutoCAD*"
+                         SeriesMin="R25.1"
+                         SeriesMax="R25.1" />
+    <ComponentEntry AppName="Stream"
+                    AppType=".NET"
+                    Version="0.3.2"
+                    ModuleName="./Contents/R25.1/Stream.dll"
+                    AppDescription="Stream customizable ribbon launcher and script manager."
+                    LoadOnAutoCADStartup="True"
+                    LoadOnCommandInvocation="False" />
+  </Components>
+
+  <!-- Civil 3D 2027 (AutoCAD R26.0, .NET 10) -->
+  <Components Description="Civil 3D 2027 (x64)">
+    <RuntimeRequirements OS="Win64"
+                         Platform="AutoCAD*"
+                         SeriesMin="R26.0"
+                         SeriesMax="R26.0" />
+    <ComponentEntry AppName="Stream"
+                    AppType=".NET"
+                    Version="0.3.2"
+                    ModuleName="./Contents/R26.0/Stream.dll"
+                    AppDescription="Stream customizable ribbon launcher and script manager."
+                    LoadOnAutoCADStartup="True"
+                    LoadOnCommandInvocation="False" />
+  </Components>
+
+</ApplicationPackage>

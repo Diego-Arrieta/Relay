@@ -1,0 +1,94 @@
+<Window x:Class="Stream.UI.Views.ExportPackageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Export .stream Profile Package"
+        Width="440"
+        Height="290"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PanelBackgroundBrush}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource HeaderBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="14,10">
+            <StackPanel Orientation="Horizontal">
+                <Path Data="{DynamicResource IconExport}"
+                      Style="{DynamicResource ToolbarIconPath}"
+                      Stroke="{DynamicResource AccentBrush}"
+                      Width="16" Height="16"
+                      Margin="0,0,8,0" />
+                <StackPanel>
+                    <TextBlock Text="Export Profile Package (.stream)"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <TextBlock x:Name="ProfileNameText"
+                               FontSize="11"
+                               Foreground="{DynamicResource SecondaryTextBrush}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="14,12">
+            <CheckBox x:Name="IncludeScriptsCheck"
+                      Content="Include referenced scripts inside package (recommended for sharing)"
+                      IsChecked="True"
+                      Style="{DynamicResource CompactCheckBox}"
+                      Margin="0,0,0,10" />
+            <CheckBox x:Name="MarkReadOnlyCheck"
+                      Content="Mark imported profile as Read-Only"
+                      IsChecked="False"
+                      Style="{DynamicResource CompactCheckBox}"
+                      Margin="0,0,0,14" />
+
+            <TextBlock Text="DESTINATION FILE"
+                       FontSize="10.5"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       Margin="0,0,0,4" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="DestinationBox"
+                         Grid.Column="0"
+                         Style="{DynamicResource CompactTextBox}" />
+                <Button Grid.Column="2"
+                        Content="Browse..."
+                        Click="Browse_OnClick"
+                        Style="{DynamicResource CompactButton}" />
+            </Grid>
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource HeaderBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="12,8">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel"
+                        IsCancel="True"
+                        Style="{DynamicResource CompactButton}"
+                        Margin="0,0,6,0" />
+                <Button Content="Export Package"
+                        IsDefault="True"
+                        Click="Export_OnClick"
+                        Style="{DynamicResource PrimaryButton}"
+                        Padding="14,4" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
