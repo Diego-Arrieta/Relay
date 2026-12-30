@@ -17,8 +17,8 @@ public sealed class RevitHostSupportTests : IDisposable
         Assert.Equal(StreamHostKind.Revit, rvt.Kind);
         Assert.Equal("Revit", rvt.DataSubdirectory);
         Assert.False(rvt.SupportsLispAndScripts);
-        Assert.Equal([ScriptKind.Dynamo, ScriptKind.Command], rvt.SupportedScriptKinds);
-        Assert.Equal([".dyn"], rvt.SupportedExtensions);
+        Assert.Equal([ScriptKind.Dynamo, ScriptKind.DotNetDll, ScriptKind.Command], rvt.SupportedScriptKinds);
+        Assert.Equal([".dyn", ".dll"], rvt.SupportedExtensions);
         Assert.Contains("Revit 2026", rvt.Subtitle, StringComparison.Ordinal);
     }
 
@@ -172,13 +172,15 @@ public sealed class RevitHostSupportTests : IDisposable
         File.WriteAllText(Path.Combine(_tempDir, "a.dyn"), "{}");
         File.WriteAllText(Path.Combine(_tempDir, "b.lsp"), "(defun c:test ())");
         File.WriteAllText(Path.Combine(_tempDir, "c.scr"), "ZOOM E");
+        File.WriteAllText(Path.Combine(_tempDir, "d.dll"), "dll");
 
         var panel = new StreamPanel { Title = "Revit Scripts" };
         FolderSyncResult result = FolderSyncService.SyncPanel(panel, _tempDir, includeLispAndScripts: false);
 
-        Assert.Equal(1, result.AddedCount);
-        Assert.Single(panel.Buttons);
-        Assert.Equal(ScriptKind.Dynamo, panel.Buttons[0].ScriptType);
+        Assert.Equal(2, result.AddedCount);
+        Assert.Equal(2, panel.Buttons.Count);
+        Assert.Contains(panel.Buttons, b => b.ScriptType == ScriptKind.Dynamo);
+        Assert.Contains(panel.Buttons, b => b.ScriptType == ScriptKind.DotNetDll && b.IconKey == "ICO_DLL");
     }
 
     public void Dispose()

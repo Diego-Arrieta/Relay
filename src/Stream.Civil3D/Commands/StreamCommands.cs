@@ -71,7 +71,7 @@ public sealed class StreamCommands
             var dlg = new Microsoft.Win32.OpenFileDialog
             {
                 Title = "Add Dynamo (.dyn) or script file(s) to Stream",
-                Filter = "Dynamo Graphs (*.dyn)|*.dyn|Supported scripts (*.dyn;*.lsp;*.vlx;*.scr)|*.dyn;*.lsp;*.vlx;*.scr|AutoLISP (*.lsp;*.vlx)|*.lsp;*.vlx|AutoCAD Scripts (*.scr)|*.scr|All files (*.*)|*.*",
+                Filter = "Dynamo Graphs (*.dyn)|*.dyn|Supported scripts (*.dyn;*.lsp;*.vlx;*.scr;*.dll)|*.dyn;*.lsp;*.vlx;*.scr;*.dll|AutoLISP (*.lsp;*.vlx)|*.lsp;*.vlx|AutoCAD Scripts (*.scr)|*.scr|.NET Assembly (*.dll)|*.dll|All files (*.*)|*.*",
                 Multiselect = true,
                 CheckFileExists = true,
             };
@@ -123,6 +123,7 @@ public sealed class StreamCommands
                     ScriptKind.Dynamo => "ICO_DYNAMO",
                     ScriptKind.AutoLisp => "ICO_LISP",
                     ScriptKind.AutoCadScript => "ICO_SCRIPT",
+                    ScriptKind.DotNetDll => "ICO_DLL",
                     _ => "ICO_PLAY",
                 };
 
@@ -159,7 +160,7 @@ public sealed class StreamCommands
         {
             var dlg = new Microsoft.Win32.OpenFolderDialog
             {
-                Title = "Select folder with Dynamo (.dyn), AutoLISP (.lsp/.vlx), or .scr scripts",
+                Title = "Select folder with Dynamo (.dyn), .NET (.dll), AutoLISP (.lsp/.vlx), or .scr scripts",
                 Multiselect = false,
             };
 

@@ -233,14 +233,14 @@ public static class RevitRibbonService
             CommandHandler = new ActionCommandHandler(AddDynamoScripts),
             ToolTip = new RibbonToolTip
             {
-                Title = "Add Script (.dyn)",
-                Content = "Add one or more Dynamo (.dyn) scripts or import an entire folder.",
+                Title = "Add Script (.dyn / .dll)",
+                Content = "Add one or more Dynamo (.dyn) scripts or .NET (.dll) assemblies, or import an entire folder.",
             },
         };
 
         var addScriptItem = new RibbonButton
         {
-            Text = "Add Script (.dyn)...",
+            Text = "Add Script (.dyn / .dll)...",
             ShowText = true,
             ShowImage = true,
             Size = RibbonItemSize.Standard,
@@ -320,6 +320,12 @@ public static class RevitRibbonService
             content += $"\nMode: {modeLabel}";
             expandedContent += $"\nMode: {modeLabel}";
             expandedContent += "\nShift + Click: Open in Dynamo  |  Ctrl + Click: Open folder";
+        }
+        else if (spec.ScriptType == ScriptKind.DotNetDll)
+        {
+            if (!string.IsNullOrWhiteSpace(spec.DllEntryCommand))
+                content += $"\nEntry: {spec.DllEntryCommand.Trim()}";
+            expandedContent += "\nCtrl + Click: Open folder";
         }
 
         return new RibbonButton
@@ -401,8 +407,8 @@ public static class RevitRibbonService
 
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Add Dynamo (.dyn) script(s) to Stream",
-            Filter = "Dynamo Graphs (*.dyn)|*.dyn|All files (*.*)|*.*",
+            Title = "Add Dynamo (.dyn) or .NET (.dll) file(s) to Stream",
+            Filter = "Dynamo Graphs (*.dyn)|*.dyn|Supported files (*.dyn;*.dll)|*.dyn;*.dll|.NET Assembly (*.dll)|*.dll|All files (*.*)|*.*",
             Multiselect = true,
             CheckFileExists = true,
         };
@@ -427,29 +433,33 @@ public static class RevitRibbonService
             if (!File.Exists(filePath))
                 continue;
 
+            ScriptKind kind = FolderSyncService.InferScriptKind(filePath);
             string baseName = Path.GetFileNameWithoutExtension(filePath);
             string tooltipDesc = $"Runs {Path.GetFileName(filePath)}";
-            try
+            if (kind == ScriptKind.Dynamo)
             {
-                DynamoGraphInfo info = DynamoGraphParser.ParseFile(filePath);
-                if (!string.IsNullOrWhiteSpace(info.Name))
-                    baseName = info.Name;
-                if (!string.IsNullOrWhiteSpace(info.Description))
-                    tooltipDesc = info.Description;
+                try
+                {
+                    DynamoGraphInfo info = DynamoGraphParser.ParseFile(filePath);
+                    if (!string.IsNullOrWhiteSpace(info.Name))
+                        baseName = info.Name;
+                    if (!string.IsNullOrWhiteSpace(info.Description))
+                        tooltipDesc = info.Description;
+                }
+                catch { }
             }
-            catch { }
 
             panel.Buttons.Add(new StreamButton
             {
                 Id = Guid.NewGuid().ToString("N"),
                 Title = FolderSyncService.FormatButtonTitle(baseName),
-                ScriptType = ScriptKind.Dynamo,
+                ScriptType = kind,
                 ScriptPath = filePath,
                 TooltipTitle = baseName,
                 TooltipDescription = tooltipDesc,
                 Size = StreamButtonSize.Large,
                 IconMode = StreamIconMode.BuiltIn,
-                IconKey = "ICO_DYNAMO",
+                IconKey = kind == ScriptKind.DotNetDll ? "ICO_DLL" : "ICO_DYNAMO",
                 DynamoExecutionMode = DynamoExecutionMode.AutoDetectInputs,
                 IsEnabled = true,
             });

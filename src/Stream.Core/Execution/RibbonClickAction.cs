@@ -27,7 +27,7 @@ public static class RibbonClickResolver
             return scriptKind switch
             {
                 ScriptKind.Dynamo => RibbonClickAction.OpenInDynamo,
-                ScriptKind.Command => RibbonClickAction.Execute,
+                ScriptKind.Command or ScriptKind.DotNetDll => RibbonClickAction.Execute,
                 _ => RibbonClickAction.OpenScriptFile,
             };
         }

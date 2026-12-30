@@ -113,6 +113,7 @@ public sealed class StreamButton
     public ScriptKind ScriptType { get; set; } = ScriptKind.Dynamo;
     public string ScriptPath { get; set; } = string.Empty;
     public string? LispEntryCommand { get; set; }
+    public string? DllEntryCommand { get; set; }
     public string TooltipTitle { get; set; } = string.Empty;
     public string TooltipDescription { get; set; } = string.Empty;
     public StreamButtonSize Size { get; set; } = StreamButtonSize.Large;
@@ -135,6 +136,7 @@ public sealed class StreamButton
         ScriptType = ScriptType,
         ScriptPath = ScriptPath,
         LispEntryCommand = LispEntryCommand,
+        DllEntryCommand = DllEntryCommand,
         TooltipTitle = TooltipTitle,
         TooltipDescription = TooltipDescription,
         Size = Size,

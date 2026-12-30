@@ -39,6 +39,24 @@ public static class ScriptCommandBuilder
         return $"_.FILEDIA 0 _.SCRIPT \"{normalized}\" _.FILEDIA {fd} \n";
     }
 
+    public static string BuildNetLoadCommand(
+        string dllPath,
+        string? entryCommand = null,
+        int restoreFiledia = 1,
+        bool alreadyLoaded = false)
+    {
+        if (alreadyLoaded && !string.IsNullOrWhiteSpace(entryCommand))
+            return BuildRawCommand(entryCommand);
+
+        string normalized = NormalizePath(dllPath);
+        int fd = restoreFiledia == 0 ? 0 : 1;
+        string netload = $"_.FILEDIA 0 _.NETLOAD \"{normalized}\" _.FILEDIA {fd} ";
+        if (string.IsNullOrWhiteSpace(entryCommand))
+            return netload + "\n";
+
+        return netload + entryCommand.Trim() + " \n";
+    }
+
     public static string BuildRawCommand(string commandText)
     {
         if (string.IsNullOrWhiteSpace(commandText))

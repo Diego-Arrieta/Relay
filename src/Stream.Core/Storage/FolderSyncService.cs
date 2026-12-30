@@ -7,7 +7,7 @@ public sealed record FolderSyncResult(int AddedCount, int UpdatedCount, int Skip
 
 public static class FolderSyncService
 {
-    public static readonly string[] DefaultExtensions = [".dyn", ".lsp", ".vlx", ".scr"];
+    public static readonly string[] DefaultExtensions = [".dyn", ".lsp", ".vlx", ".scr", ".dll"];
 
     public static FolderSyncResult SyncPanel(
         StreamPanel panel,
@@ -21,7 +21,7 @@ public static class FolderSyncService
 
         HashSet<string> allowed = includeLispAndScripts
             ? new HashSet<string>(DefaultExtensions, StringComparer.OrdinalIgnoreCase)
-            : new HashSet<string>([".dyn"], StringComparer.OrdinalIgnoreCase);
+            : new HashSet<string>([".dyn", ".dll"], StringComparer.OrdinalIgnoreCase);
 
         SearchOption option = recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly;
         List<string> files = Directory.GetFiles(folderPath, "*.*", option)
@@ -88,6 +88,7 @@ public static class FolderSyncService
                 ScriptKind.Dynamo => "ICO_DYNAMO",
                 ScriptKind.AutoLisp => "ICO_LISP",
                 ScriptKind.AutoCadScript => "ICO_SCRIPT",
+                ScriptKind.DotNetDll => "ICO_DLL",
                 _ => "ICO_PLAY",
             };
 
@@ -120,6 +121,7 @@ public static class FolderSyncService
             ".dyn" => ScriptKind.Dynamo,
             ".lsp" or ".vlx" or ".fas" => ScriptKind.AutoLisp,
             ".scr" => ScriptKind.AutoCadScript,
+            ".dll" => ScriptKind.DotNetDll,
             _ => ScriptKind.Dynamo,
         };
     }

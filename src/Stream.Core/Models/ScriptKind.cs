@@ -5,6 +5,7 @@ public enum ScriptKind
     Dynamo,
     AutoLisp,
     AutoCadScript,
+    DotNetDll,
     Command,
 }
 

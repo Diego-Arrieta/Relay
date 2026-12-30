@@ -211,7 +211,7 @@ public static class StreamRibbonService
             ToolTip = new RibbonToolTip
             {
                 Title = "Add Script (.dyn)",
-                Content = "Add one or more Dynamo (.dyn), AutoLISP (.lsp/.vlx), or .scr scripts, or import an entire folder.",
+                Content = "Add one or more Dynamo (.dyn), .NET (.dll), AutoLISP (.lsp/.vlx), or .scr scripts, or import an entire folder.",
             },
         };
 
@@ -245,7 +245,7 @@ public static class StreamRibbonService
             ToolTip = new RibbonToolTip
             {
                 Title = "Import Folder...",
-                Content = "Import Dynamo (.dyn), AutoLISP (.lsp/.vlx), and .scr scripts from a folder as a new panel.",
+                Content = "Import Dynamo (.dyn), .NET (.dll), AutoLISP (.lsp/.vlx), and .scr scripts from a folder as a new panel.",
             },
         };
 
@@ -313,6 +313,12 @@ public static class StreamRibbonService
         else if (spec.ScriptType is ScriptKind.AutoLisp or ScriptKind.AutoCadScript)
         {
             expandedContent += "\nShift + Click: Open file  |  Ctrl + Click: Open folder";
+        }
+        else if (spec.ScriptType == ScriptKind.DotNetDll)
+        {
+            if (!string.IsNullOrWhiteSpace(spec.DllEntryCommand))
+                content += $"\nEntry: {spec.DllEntryCommand.Trim()}";
+            expandedContent += "\nCtrl + Click: Open folder";
         }
 
         var button = new RibbonButton

@@ -92,6 +92,26 @@ public static class ScriptExecutionService
                         store, config, scope);
                     break;
 
+                case ScriptKind.DotNetDll:
+                    bool alreadyLoaded = IsAssemblyLoadedFromPath(button.ScriptPath);
+                    bool runEntryOnly = alreadyLoaded && !string.IsNullOrWhiteSpace(button.DllEntryCommand);
+                    ExecuteFileScript(
+                        doc,
+                        button,
+                        () =>
+                        {
+                            int prev = ReadFiledia();
+                            return ScriptCommandBuilder.BuildNetLoadCommand(
+                                button.ScriptPath,
+                                button.DllEntryCommand,
+                                prev,
+                                alreadyLoaded);
+                        },
+                        monitoredCommand: runEntryOnly ? null : "NETLOAD",
+                        restoreFilediaAfter: !runEntryOnly,
+                        store, config, scope);
+                    break;
+
                 case ScriptKind.Command:
                     string cmd = ScriptCommandBuilder.BuildRawCommand(button.ScriptPath);
                     if (string.IsNullOrWhiteSpace(cmd))
@@ -672,6 +692,34 @@ public static class ScriptExecutionService
         {
             StreamLog.Warn(ExecuteModule, "Could not persist run metadata.", ex);
         }
+    }
+
+    private static bool IsAssemblyLoadedFromPath(string dllPath)
+    {
+        if (string.IsNullOrWhiteSpace(dllPath))
+            return false;
+
+        string target;
+        try { target = Path.GetFullPath(dllPath); }
+        catch { return false; }
+
+        foreach (System.Reflection.Assembly asm in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(asm.Location) &&
+                    string.Equals(Path.GetFullPath(asm.Location), target, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            catch
+            {
+                // Dynamic assemblies throw NotSupportedException on Location.
+            }
+        }
+
+        return false;
     }
 
     private static int ReadFiledia()

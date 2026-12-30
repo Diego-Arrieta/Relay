@@ -478,6 +478,20 @@ Save-Icon "ICO_SCRIPT" {
     $po.Dispose()
 }
 
+Save-Icon "ICO_DLL" {
+    param($g, $s, $sw)
+    Draw-Card $g 3.5 5 25 22 $s $sw $false
+    $bp = New-RoundPen $C_BlueStroke 2.2 $s
+    # Left brace {
+    $g.DrawLines($bp, (New-Pts @(@(12.2,10),@(9.8,10.5),@(9.8,14.5),@(7.8,16),@(9.8,17.5),@(9.8,21.5),@(12.2,22)) $s))
+    # Right brace }
+    $g.DrawLines($bp, (New-Pts @(@(19.8,10),@(22.2,10.5),@(22.2,14.5),@(24.2,16),@(22.2,17.5),@(22.2,21.5),@(19.8,22)) $s))
+    $bp.Dispose()
+    $of = New-Brush $C_Orange; $op = New-RoundPen $C_OrangeDark 1.2 $s
+    Fill-Circle $g $of 16 16 3.0 $s; Draw-Circle $g $op 16 16 3.0 $s
+    $of.Dispose(); $op.Dispose()
+}
+
 Save-Icon "ICO_STAR" {
     param($g, $s, $sw)
     $pairs = @()

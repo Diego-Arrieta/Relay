@@ -58,6 +58,7 @@ public sealed partial class ButtonItemViewModel : ObservableObject
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsDynamo));
             OnPropertyChanged(nameof(IsAutoLisp));
+            OnPropertyChanged(nameof(IsDotNetDll));
             OnPropertyChanged(nameof(IsFileBased));
             OnPropertyChanged(nameof(IsCommand));
             OnPropertyChanged(nameof(TypeBadge));
@@ -66,6 +67,7 @@ public sealed partial class ButtonItemViewModel : ObservableObject
 
     public bool IsDynamo => Model.ScriptType == ScriptKind.Dynamo;
     public bool IsAutoLisp => Model.ScriptType == ScriptKind.AutoLisp;
+    public bool IsDotNetDll => Model.ScriptType == ScriptKind.DotNetDll;
     public bool IsFileBased => Model.ScriptType != ScriptKind.Command;
     public bool IsCommand => Model.ScriptType == ScriptKind.Command;
 
@@ -74,6 +76,7 @@ public sealed partial class ButtonItemViewModel : ObservableObject
         ScriptKind.Dynamo => "DYN",
         ScriptKind.AutoLisp => "LSP",
         ScriptKind.AutoCadScript => "SCR",
+        ScriptKind.DotNetDll => "DLL",
         ScriptKind.Command => "CMD",
         _ => "?",
     };
@@ -103,6 +106,12 @@ public sealed partial class ButtonItemViewModel : ObservableObject
     {
         get => Model.LispEntryCommand;
         set { if (Model.LispEntryCommand == value) return; Model.LispEntryCommand = value; OnPropertyChanged(); }
+    }
+
+    public string? DllEntryCommand
+    {
+        get => Model.DllEntryCommand;
+        set { if (Model.DllEntryCommand == value) return; Model.DllEntryCommand = value; OnPropertyChanged(); }
     }
 
     public string TooltipTitle
@@ -720,6 +729,7 @@ public sealed partial class StreamManagerViewModel : ObservableObject
             ScriptKind.Dynamo => "ICO_DYNAMO",
             ScriptKind.AutoLisp => "ICO_LISP",
             ScriptKind.AutoCadScript => "ICO_SCRIPT",
+            ScriptKind.DotNetDll => "ICO_DLL",
             ScriptKind.Command => "ICO_BOLT",
             _ => "ICO_PLAY",
         };

@@ -26,9 +26,9 @@ public sealed record HostDescriptor(
             Kind: StreamHostKind.Civil3D,
             HostName: "Civil 3D",
             Subtitle: subtitle,
-            SupportedScriptKinds: [ScriptKind.Dynamo, ScriptKind.AutoLisp, ScriptKind.AutoCadScript, ScriptKind.Command],
-            ScriptFileDialogFilter: "Dynamo Graphs (*.dyn)|*.dyn|Supported scripts (*.dyn;*.lsp;*.vlx;*.scr)|*.dyn;*.lsp;*.vlx;*.scr|AutoLISP (*.lsp;*.vlx)|*.lsp;*.vlx|AutoCAD Scripts (*.scr)|*.scr|All files (*.*)|*.*",
-            DefaultFolderSyncExtensionsLabel: ".dyn, .lsp, .vlx, .scr",
+            SupportedScriptKinds: [ScriptKind.Dynamo, ScriptKind.AutoLisp, ScriptKind.AutoCadScript, ScriptKind.DotNetDll, ScriptKind.Command],
+            ScriptFileDialogFilter: "Dynamo Graphs (*.dyn)|*.dyn|Supported scripts (*.dyn;*.lsp;*.vlx;*.scr;*.dll)|*.dyn;*.lsp;*.vlx;*.scr;*.dll|AutoLISP (*.lsp;*.vlx)|*.lsp;*.vlx|AutoCAD Scripts (*.scr)|*.scr|.NET Assembly (*.dll)|*.dll|All files (*.*)|*.*",
+            DefaultFolderSyncExtensionsLabel: ".dyn, .lsp, .vlx, .scr, .dll",
             SupportsLispAndScripts: true,
             DataSubdirectory: string.Empty);
     }
@@ -43,14 +43,14 @@ public sealed record HostDescriptor(
             Kind: StreamHostKind.Revit,
             HostName: "Revit",
             Subtitle: subtitle,
-            SupportedScriptKinds: [ScriptKind.Dynamo, ScriptKind.Command],
-            ScriptFileDialogFilter: "Dynamo Graphs (*.dyn)|*.dyn|All files (*.*)|*.*",
-            DefaultFolderSyncExtensionsLabel: ".dyn",
+            SupportedScriptKinds: [ScriptKind.Dynamo, ScriptKind.DotNetDll, ScriptKind.Command],
+            ScriptFileDialogFilter: "Dynamo Graphs (*.dyn)|*.dyn|Supported files (*.dyn;*.dll)|*.dyn;*.dll|.NET Assembly (*.dll)|*.dll|All files (*.*)|*.*",
+            DefaultFolderSyncExtensionsLabel: ".dyn, .dll",
             SupportsLispAndScripts: false,
             DataSubdirectory: "Revit");
     }
 
     public string[] SupportedExtensions => SupportsLispAndScripts
-        ? [".dyn", ".lsp", ".vlx", ".scr"]
-        : [".dyn"];
+        ? [".dyn", ".lsp", ".vlx", ".scr", ".dll"]
+        : [".dyn", ".dll"];
 }

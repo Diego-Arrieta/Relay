@@ -64,6 +64,19 @@ public static class RevitScriptExecutionService
                     QueueRevitCommand(button.ScriptPath, displayName);
                     break;
 
+                case ScriptKind.DotNetDll:
+                    RevitAppEntry.EventHandler.Enqueue(uiApp =>
+                    {
+                        bool ok = RevitDllCommandRunner.Execute(
+                            uiApp,
+                            button.ScriptPath,
+                            button.DllEntryCommand,
+                            displayName,
+                            scope.RunId);
+                        RecordRun(button, store, config, ok ? "OK" : "Error");
+                    });
+                    break;
+
                 default:
                     TaskDialog.Show("Stream", $"Script type '{button.ScriptType}' is not supported in Revit.");
                     break;

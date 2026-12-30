@@ -626,6 +626,14 @@
                                              Style="{DynamicResource CompactTextBox}" />
                                 </StackPanel>
 
+                                <!-- .NET DLL optional entry command / class -->
+                                <StackPanel Visibility="{Binding IsDotNetDll, Converter={StaticResource BoolToVis}}" Margin="0,4,0,0">
+                                    <TextBlock Text="Entry Command / Class after loading (optional, e.g. MYCMD or Namespace.Command)" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
+                                    <TextBox Text="{Binding DllEntryCommand, UpdateSourceTrigger=PropertyChanged}"
+                                             TextChanged="Field_OnChanged"
+                                             Style="{DynamicResource CompactTextBox}" />
+                                </StackPanel>
+
                                 <!-- Dynamo Inputs Status -->
                                 <Border Visibility="{Binding IsDynamo, Converter={StaticResource BoolToVis}}"
                                         Background="{DynamicResource PanelBackgroundBrush}"
@@ -772,7 +780,7 @@
                                        FontSize="14" FontWeight="SemiBold"
                                        Foreground="{DynamicResource PrimaryTextBrush}"
                                        HorizontalAlignment="Center" />
-                            <TextBlock Text="Add individual Dynamo (.dyn), AutoLISP (.lsp), or .scr scripts, or import an entire folder to build your custom Civil 3D ribbon."
+                            <TextBlock Text="Add individual Dynamo (.dyn), .NET (.dll), AutoLISP (.lsp), or .scr scripts, or import an entire folder to build your custom ribbon."
                                        FontSize="11.5"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                        TextWrapping="Wrap"

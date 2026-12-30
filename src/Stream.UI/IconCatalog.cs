@@ -18,6 +18,7 @@ public static class IconCatalog
         new("ICO_BATCH", "Batch Run", "General"),
         new("ICO_LISP", "AutoLISP", "General"),
         new("ICO_SCRIPT", "Script / Console", "General"),
+        new("ICO_DLL", ".NET DLL", "General"),
         new("ICO_STAR", "Favorite", "General"),
         new("ICO_ALIGNMENT", "Alignment", "Civil 3D"),
         new("ICO_PROFILE", "Profile", "Civil 3D"),
